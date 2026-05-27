@@ -1,0 +1,201 @@
+1. Create Expo Project
+npx create-expo-app saanvi-resort-app
+
+cd saanvi-resort-app
+
+Install WebView:
+
+npx expo install react-native-webview
+
+2. Replace App.js with this
+import React, { useRef } from "react";
+import {
+  BackHandler,
+  Alert,
+  Platform,
+  SafeAreaView,
+  StatusBar,
+} from "react-native";
+
+import { WebView } from "react-native-webview";
+
+export default function App() {
+  const webViewRef = useRef(null);
+
+  const onAndroidBackPress = () => {
+    if (webViewRef.current) {
+      webViewRef.current.goBack();
+      return true;
+    }
+    return false;
+  };
+
+  React.useEffect(() => {
+    if (Platform.OS === "android") {
+      BackHandler.addEventListener(
+        "hardwareBackPress",
+        onAndroidBackPress
+      );
+    }
+
+    return () => {
+      if (Platform.OS === "android") {
+        BackHandler.removeEventListener(
+          "hardwareBackPress",
+          onAndroidBackPress
+        );
+      }
+    };
+  }, []);
+
+  return (
+    <SafeAreaView style={{ flex: 1 }}>
+      <StatusBar barStyle="dark-content" />
+
+      <WebView
+        ref={webViewRef}
+        source={{
+          uri: "https://resort-manager--saanviresort.replit.app/mobile/",
+        }}
+        javaScriptEnabled={true}
+        domStorageEnabled={true}
+        startInLoadingState={true}
+        allowsBackForwardNavigationGestures={true}
+      />
+    </SafeAreaView>
+  );
+}
+
+This gives:
+
+Android app
+iOS app
+Browser-like navigation
+Loads your live website
+Updates automatically whenever website changes
+
+3. Run in Expo Go
+
+Start project:
+
+npx expo start
+
+Then:
+
+Install Expo Go on Android/iPhone
+Scan QR
+Your app opens instantly
+4. Add App Icon + Splash Screen
+
+Put files inside:
+
+/assets/icon.png
+/assets/splash.png
+
+Then update app.json
+
+{
+  "expo": {
+    "name": "Saanvi Resort",
+    "slug": "saanvi-resort",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "android": {
+      "package": "com.saanvi.resort"
+    },
+    "ios": {
+      "bundleIdentifier": "com.saanvi.resort"
+    }
+  }
+}
+5. Build APK / Play Store App
+
+Install EAS:
+
+npm install -g eas-cli
+
+Login:
+
+eas login
+
+Configure:
+
+eas build:configure
+
+Build Android APK:
+
+eas build -p android --profile preview
+
+Build Play Store AAB:
+
+eas build -p android
+
+Build iOS:
+
+eas build -p ios
+
+6. Recommended Improvements for Your Resort App
+
+You should also add:
+
+Push Notifications
+
+For:
+
+New bookings
+Room updates
+Staff alerts
+
+Use:
+
+Expo Notifications
+Firebase
+Offline Handling
+
+Show custom screen if internet unavailable.
+
+Native Features Later
+
+You can later add:
+
+Camera upload
+PDF invoice download
+GPS directions
+WhatsApp integration
+Phone dialer
+Biometric login
+
+without changing website backend.
+
+7. Important Recommendation
+
+Since you already made:
+
+/mobile/
+
+version of the web app,
+
+this is the BEST architecture right now.
+
+Advantages:
+
+One backend
+One frontend
+Android + iOS together
+Faster deployment
+Easier maintenance
+Live updates from Replit
+Folder Structure
+saanvi-resort-app/
+ ├── App.js
+ ├── app.json
+ ├── assets/
+ │    ├── icon.png
+ │    └── splash.png
+ ├── package.json

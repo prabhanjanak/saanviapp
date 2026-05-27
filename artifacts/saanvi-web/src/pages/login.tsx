@@ -9,7 +9,7 @@ export default function LoginPage() {
   const { login } = useAuth();
   const loginMutation = useLogin();
 
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
@@ -18,13 +18,13 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
     try {
-      const result = await loginMutation.mutateAsync({ data: { email, password } });
+      const result = await loginMutation.mutateAsync({ data: { email: username, password } });
       if (result?.user && result?.token) {
         login(result.user, result.token);
         setLocation("/");
       }
     } catch {
-      setError("Invalid email or password. Please try again.");
+      setError("Invalid username or password. Please try again.");
     }
   };
 
@@ -54,7 +54,7 @@ export default function LoginPage() {
         <div className="grid grid-cols-3 gap-4">
           {[
             { label: "Rooms", value: "7" },
-            { label: "Staff", value: "3+" },
+            { label: "Staff", value: "6" },
             { label: "Est.", value: "2024" },
           ].map(s => (
             <div key={s.label} className="bg-white/10 rounded-xl p-4 text-center">
@@ -84,13 +84,14 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-semibold text-foreground mb-2">Email</label>
+              <label className="block text-sm font-semibold text-foreground mb-2">Username</label>
               <input
-                type="email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder="staff@saanviresorts.com"
+                type="text"
+                value={username}
+                onChange={e => setUsername(e.target.value)}
+                placeholder="Enter your username"
                 className="w-full h-11 px-4 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition"
+                autoComplete="username"
                 required
               />
             </div>
@@ -104,6 +105,7 @@ export default function LoginPage() {
                   onChange={e => setPassword(e.target.value)}
                   placeholder="Enter your password"
                   className="w-full h-11 px-4 pr-10 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition"
+                  autoComplete="current-password"
                   required
                 />
                 <button
@@ -121,12 +123,6 @@ export default function LoginPage() {
                 {error}
               </div>
             )}
-
-            <div className="bg-accent/30 border border-accent rounded-lg px-4 py-3 text-sm text-accent-foreground">
-              <p className="font-semibold mb-1">Demo credentials</p>
-              <p>admin@saanviresorts.com / admin123</p>
-              <p className="text-xs text-muted-foreground mt-1">Also: manager@ / employee@ with same password</p>
-            </div>
 
             <button
               type="submit"

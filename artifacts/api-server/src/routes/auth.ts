@@ -14,11 +14,14 @@ function hashPassword(password: string): string {
 router.post("/login", async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password) {
-    res.status(400).json({ error: "Email and password required" });
+    res.status(400).json({ error: "Username and password required" });
     return;
   }
 
-  const [user] = await db.select().from(usersTable).where(eq(usersTable.email, email)).limit(1);
+  // Support username login: if no @ in input treat as username@saanviresorts.com
+  const lookupEmail = email.includes("@") ? email : `${email.toLowerCase()}@saanviresorts.com`;
+
+  const [user] = await db.select().from(usersTable).where(eq(usersTable.email, lookupEmail)).limit(1);
 
   if (!user || user.passwordHash !== hashPassword(password)) {
     res.status(401).json({ error: "Invalid credentials" });
