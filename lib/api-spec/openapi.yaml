@@ -3,20 +3,40 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Saanvi Resorts Management System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: users
+    description: User management
+  - name: rooms
+    description: Room management
+  - name: bookings
+    description: Booking management
+  - name: guests
+    description: Guest management
+  - name: menu
+    description: Menu and food categories
+  - name: orders
+    description: Food orders
+  - name: activities
+    description: Activities management
+  - name: bills
+    description: Billing and checkout
+  - name: dashboard
+    description: Analytics and dashboard
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +44,1010 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── AUTH ──────────────────────────────────────────────────────────────────
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout current session
+      responses:
+        "200":
+          description: Logged out
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current authenticated user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not authenticated
+
+  # ── USERS ─────────────────────────────────────────────────────────────────
+
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List all staff users
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create a new staff user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserInput"
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateUser
+      tags: [users]
+      summary: Update a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdate"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      operationId: deleteUser
+      tags: [users]
+      summary: Delete a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── ROOMS ─────────────────────────────────────────────────────────────────
+
+  /rooms:
+    get:
+      operationId: listRooms
+      tags: [rooms]
+      summary: List all rooms
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [available, occupied, cleaning, maintenance]
+      responses:
+        "200":
+          description: List of rooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Room"
+    post:
+      operationId: createRoom
+      tags: [rooms]
+      summary: Create a new room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoomInput"
+      responses:
+        "201":
+          description: Room created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+
+  /rooms/{id}:
+    get:
+      operationId: getRoom
+      tags: [rooms]
+      summary: Get room by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Room
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+    patch:
+      operationId: updateRoom
+      tags: [rooms]
+      summary: Update a room
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoomUpdate"
+      responses:
+        "200":
+          description: Updated room
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+    delete:
+      operationId: deleteRoom
+      tags: [rooms]
+      summary: Delete a room
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /rooms/{id}/status:
+    patch:
+      operationId: updateRoomStatus
+      tags: [rooms]
+      summary: Update room status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoomStatusUpdate"
+      responses:
+        "200":
+          description: Updated room
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+
+  # ── GUESTS ────────────────────────────────────────────────────────────────
+
+  /guests:
+    get:
+      operationId: listGuests
+      tags: [guests]
+      summary: List all guests
+      responses:
+        "200":
+          description: List of guests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Guest"
+    post:
+      operationId: createGuest
+      tags: [guests]
+      summary: Create a new guest record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuestInput"
+      responses:
+        "201":
+          description: Guest created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guest"
+
+  /guests/{id}:
+    get:
+      operationId: getGuest
+      tags: [guests]
+      summary: Get guest by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Guest
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guest"
+    patch:
+      operationId: updateGuest
+      tags: [guests]
+      summary: Update a guest record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuestUpdate"
+      responses:
+        "200":
+          description: Updated guest
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guest"
+
+  # ── BOOKINGS ──────────────────────────────────────────────────────────────
+
+  /bookings:
+    get:
+      operationId: listBookings
+      tags: [bookings]
+      summary: List bookings
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, confirmed, checked_in, checked_out, cancelled]
+        - name: date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Booking"
+    post:
+      operationId: createBooking
+      tags: [bookings]
+      summary: Create a new booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingInput"
+      responses:
+        "201":
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+
+  /bookings/{id}:
+    get:
+      operationId: getBooking
+      tags: [bookings]
+      summary: Get booking by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+    patch:
+      operationId: updateBooking
+      tags: [bookings]
+      summary: Update a booking
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingUpdate"
+      responses:
+        "200":
+          description: Updated booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+    delete:
+      operationId: deleteBooking
+      tags: [bookings]
+      summary: Cancel/delete a booking
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /bookings/{id}/checkin:
+    post:
+      operationId: checkInBooking
+      tags: [bookings]
+      summary: Check in a guest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Checked in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+
+  /bookings/{id}/checkout:
+    post:
+      operationId: checkOutBooking
+      tags: [bookings]
+      summary: Check out a guest
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Checked out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+
+  /bookings/today:
+    get:
+      operationId: getTodayBookings
+      tags: [bookings]
+      summary: Get today check-ins and check-outs
+      responses:
+        "200":
+          description: Today's activity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodayBookings"
+
+  # ── MENU CATEGORIES ───────────────────────────────────────────────────────
+
+  /menu/categories:
+    get:
+      operationId: listCategories
+      tags: [menu]
+      summary: List menu categories
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MenuCategory"
+    post:
+      operationId: createCategory
+      tags: [menu]
+      summary: Create a menu category
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MenuCategoryInput"
+      responses:
+        "201":
+          description: Category created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuCategory"
+
+  /menu/categories/{id}:
+    patch:
+      operationId: updateCategory
+      tags: [menu]
+      summary: Update a menu category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MenuCategoryUpdate"
+      responses:
+        "200":
+          description: Updated category
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuCategory"
+    delete:
+      operationId: deleteCategory
+      tags: [menu]
+      summary: Delete a menu category
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── MENU ITEMS ────────────────────────────────────────────────────────────
+
+  /menu/items:
+    get:
+      operationId: listMenuItems
+      tags: [menu]
+      summary: List menu items
+      parameters:
+        - name: categoryId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: available
+          in: query
+          required: false
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of menu items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MenuItem"
+    post:
+      operationId: createMenuItem
+      tags: [menu]
+      summary: Create a menu item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MenuItemInput"
+      responses:
+        "201":
+          description: Menu item created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuItem"
+
+  /menu/items/{id}:
+    patch:
+      operationId: updateMenuItem
+      tags: [menu]
+      summary: Update a menu item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MenuItemUpdate"
+      responses:
+        "200":
+          description: Updated menu item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuItem"
+    delete:
+      operationId: deleteMenuItem
+      tags: [menu]
+      summary: Delete a menu item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── FOOD ORDERS ───────────────────────────────────────────────────────────
+
+  /orders:
+    get:
+      operationId: listOrders
+      tags: [orders]
+      summary: List food orders
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, preparing, served, cancelled]
+        - name: bookingId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of food orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FoodOrder"
+    post:
+      operationId: createOrder
+      tags: [orders]
+      summary: Create a food order for a room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FoodOrderInput"
+      responses:
+        "201":
+          description: Order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FoodOrder"
+
+  /orders/{id}:
+    get:
+      operationId: getOrder
+      tags: [orders]
+      summary: Get food order by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Food order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FoodOrder"
+    patch:
+      operationId: updateOrder
+      tags: [orders]
+      summary: Update food order status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FoodOrderUpdate"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FoodOrder"
+
+  /orders/kitchen:
+    get:
+      operationId: getKitchenOrders
+      tags: [orders]
+      summary: Get kitchen dashboard — pending and preparing orders
+      responses:
+        "200":
+          description: Kitchen orders
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KitchenDashboard"
+
+  # ── ACTIVITIES ────────────────────────────────────────────────────────────
+
+  /activities:
+    get:
+      operationId: listActivities
+      tags: [activities]
+      summary: List all activities
+      responses:
+        "200":
+          description: List of activities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Activity"
+    post:
+      operationId: createActivity
+      tags: [activities]
+      summary: Create an activity type
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActivityInput"
+      responses:
+        "201":
+          description: Activity created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Activity"
+
+  /activities/{id}:
+    patch:
+      operationId: updateActivity
+      tags: [activities]
+      summary: Update an activity
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActivityUpdate"
+      responses:
+        "200":
+          description: Updated activity
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Activity"
+    delete:
+      operationId: deleteActivity
+      tags: [activities]
+      summary: Delete an activity
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /activity-bookings:
+    get:
+      operationId: listActivityBookings
+      tags: [activities]
+      summary: List activity bookings
+      parameters:
+        - name: bookingId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of activity bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityBooking"
+    post:
+      operationId: createActivityBooking
+      tags: [activities]
+      summary: Book an activity for a room/booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActivityBookingInput"
+      responses:
+        "201":
+          description: Activity booked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActivityBooking"
+
+  /activity-bookings/{id}:
+    delete:
+      operationId: deleteActivityBooking
+      tags: [activities]
+      summary: Cancel an activity booking
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── BILLS ─────────────────────────────────────────────────────────────────
+
+  /bills:
+    get:
+      operationId: listBills
+      tags: [bills]
+      summary: List bills
+      responses:
+        "200":
+          description: List of bills
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Bill"
+
+  /bills/{bookingId}/generate:
+    post:
+      operationId: generateBill
+      tags: [bills]
+      summary: Generate final bill for a booking
+      parameters:
+        - name: bookingId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Generated bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+
+  /bills/{id}:
+    get:
+      operationId: getBill
+      tags: [bills]
+      summary: Get bill by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+    patch:
+      operationId: updateBill
+      tags: [bills]
+      summary: Update bill payment status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BillUpdate"
+      responses:
+        "200":
+          description: Updated bill
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Bill"
+
+  # ── DASHBOARD (WOW ENDPOINTS) ─────────────────────────────────────────────
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Overall dashboard stats — bookings, occupancy, revenue
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/occupancy:
+    get:
+      operationId: getOccupancyStats
+      tags: [dashboard]
+      summary: Room occupancy breakdown by type and status
+      responses:
+        "200":
+          description: Occupancy stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OccupancyStats"
+
+  /dashboard/revenue:
+    get:
+      operationId: getRevenueStats
+      tags: [dashboard]
+      summary: Revenue breakdown — rooms, food, activities for last 30 days
+      responses:
+        "200":
+          description: Revenue stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevenueStats"
+
+  /dashboard/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [dashboard]
+      summary: Recent bookings and events feed
+      responses:
+        "200":
+          description: Recent activity feed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityFeedItem"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +1055,701 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    # ── AUTH ────────────────────────────────────────────────────────────────
+
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      required: [user, token]
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        token:
+          type: string
+
+    # ── USERS ───────────────────────────────────────────────────────────────
+
+    User:
+      type: object
+      required: [id, name, email, role, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [admin, management, employee]
+        phone:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        lastLogin:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    UserInput:
+      type: object
+      required: [name, email, password, role]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+          enum: [admin, management, employee]
+        phone:
+          type: string
+
+    UserUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [admin, management, employee]
+        phone:
+          type: string
+        isActive:
+          type: boolean
+
+    # ── ROOMS ───────────────────────────────────────────────────────────────
+
+    Room:
+      type: object
+      required: [id, roomNumber, type, capacity, pricePerNight, status, createdAt]
+      properties:
+        id:
+          type: integer
+        roomNumber:
+          type: string
+        type:
+          type: string
+          enum: [deluxe, cottage, family_suite, dormitory, custom]
+        capacity:
+          type: integer
+        pricePerNight:
+          type: number
+        status:
+          type: string
+          enum: [available, occupied, cleaning, maintenance]
+        notes:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    RoomInput:
+      type: object
+      required: [roomNumber, type, capacity, pricePerNight]
+      properties:
+        roomNumber:
+          type: string
+        type:
+          type: string
+          enum: [deluxe, cottage, family_suite, dormitory, custom]
+        capacity:
+          type: integer
+        pricePerNight:
+          type: number
+        notes:
+          type: string
+        imageUrl:
+          type: string
+
+    RoomUpdate:
+      type: object
+      properties:
+        roomNumber:
+          type: string
+        type:
+          type: string
+          enum: [deluxe, cottage, family_suite, dormitory, custom]
+        capacity:
+          type: integer
+        pricePerNight:
+          type: number
+        status:
+          type: string
+          enum: [available, occupied, cleaning, maintenance]
+        notes:
+          type: string
+        imageUrl:
+          type: string
+
+    RoomStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [available, occupied, cleaning, maintenance]
+        notes:
+          type: string
+
+    # ── GUESTS ──────────────────────────────────────────────────────────────
+
+    Guest:
+      type: object
+      required: [id, name, phone, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        idProofType:
+          type: ["string", "null"]
+        idProofNumber:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    GuestInput:
+      type: object
+      required: [name, phone]
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        address:
+          type: string
+        idProofType:
+          type: string
+        idProofNumber:
+          type: string
+
+    GuestUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        address:
+          type: string
+        idProofType:
+          type: string
+        idProofNumber:
+          type: string
+
+    # ── BOOKINGS ────────────────────────────────────────────────────────────
+
+    Booking:
+      type: object
+      required: [id, roomId, guestId, checkIn, checkOut, numberOfGuests, status, paymentStatus, createdAt]
+      properties:
+        id:
+          type: integer
+        roomId:
+          type: integer
+        guestId:
+          type: integer
+        checkIn:
+          type: string
+          format: date
+        checkOut:
+          type: string
+          format: date
+        numberOfGuests:
+          type: integer
+        status:
+          type: string
+          enum: [pending, confirmed, checked_in, checked_out, cancelled]
+        paymentStatus:
+          type: string
+          enum: [pending, partial, paid]
+        specialRequests:
+          type: ["string", "null"]
+        remarks:
+          type: ["string", "null"]
+        room:
+          $ref: "#/components/schemas/Room"
+        guest:
+          $ref: "#/components/schemas/Guest"
+        createdAt:
+          type: string
+
+    BookingInput:
+      type: object
+      required: [roomId, guestId, checkIn, checkOut, numberOfGuests]
+      properties:
+        roomId:
+          type: integer
+        guestId:
+          type: integer
+        checkIn:
+          type: string
+          format: date
+        checkOut:
+          type: string
+          format: date
+        numberOfGuests:
+          type: integer
+        specialRequests:
+          type: string
+        remarks:
+          type: string
+
+    BookingUpdate:
+      type: object
+      properties:
+        checkIn:
+          type: string
+          format: date
+        checkOut:
+          type: string
+          format: date
+        numberOfGuests:
+          type: integer
+        status:
+          type: string
+          enum: [pending, confirmed, checked_in, checked_out, cancelled]
+        paymentStatus:
+          type: string
+          enum: [pending, partial, paid]
+        specialRequests:
+          type: string
+        remarks:
+          type: string
+
+    TodayBookings:
+      type: object
+      required: [checkIns, checkOuts]
+      properties:
+        checkIns:
+          type: array
+          items:
+            $ref: "#/components/schemas/Booking"
+        checkOuts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Booking"
+
+    # ── MENU ────────────────────────────────────────────────────────────────
+
+    MenuCategory:
+      type: object
+      required: [id, name, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    MenuCategoryInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+
+    MenuCategoryUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+
+    MenuItem:
+      type: object
+      required: [id, categoryId, name, price, isVeg, isAvailable, createdAt]
+      properties:
+        id:
+          type: integer
+        categoryId:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+        isVeg:
+          type: boolean
+        isAvailable:
+          type: boolean
+        description:
+          type: ["string", "null"]
+        category:
+          $ref: "#/components/schemas/MenuCategory"
+        createdAt:
+          type: string
+
+    MenuItemInput:
+      type: object
+      required: [categoryId, name, price, isVeg]
+      properties:
+        categoryId:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+        isVeg:
+          type: boolean
+        isAvailable:
+          type: boolean
+        description:
+          type: string
+
+    MenuItemUpdate:
+      type: object
+      properties:
+        categoryId:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+        isVeg:
+          type: boolean
+        isAvailable:
+          type: boolean
+        description:
+          type: string
+
+    # ── FOOD ORDERS ─────────────────────────────────────────────────────────
+
+    FoodOrderItem:
+      type: object
+      required: [menuItemId, quantity, unitPrice]
+      properties:
+        id:
+          type: integer
+        menuItemId:
+          type: integer
+        quantity:
+          type: integer
+        unitPrice:
+          type: number
+        menuItem:
+          $ref: "#/components/schemas/MenuItem"
+
+    FoodOrder:
+      type: object
+      required: [id, bookingId, status, totalAmount, createdAt]
+      properties:
+        id:
+          type: integer
+        bookingId:
+          type: integer
+        status:
+          type: string
+          enum: [pending, preparing, served, cancelled]
+        remarks:
+          type: ["string", "null"]
+        totalAmount:
+          type: number
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoodOrderItem"
+        booking:
+          $ref: "#/components/schemas/Booking"
+        createdAt:
+          type: string
+
+    FoodOrderItemInput:
+      type: object
+      required: [menuItemId, quantity]
+      properties:
+        menuItemId:
+          type: integer
+        quantity:
+          type: integer
+
+    FoodOrderInput:
+      type: object
+      required: [bookingId, items]
+      properties:
+        bookingId:
+          type: integer
+        remarks:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoodOrderItemInput"
+
+    FoodOrderUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, preparing, served, cancelled]
+        remarks:
+          type: string
+
+    KitchenDashboard:
+      type: object
+      required: [pending, preparing, served]
+      properties:
+        pending:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoodOrder"
+        preparing:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoodOrder"
+        served:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoodOrder"
+
+    # ── ACTIVITIES ──────────────────────────────────────────────────────────
+
+    Activity:
+      type: object
+      required: [id, name, pricePerPerson, isActive, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        pricePerPerson:
+          type: number
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+
+    ActivityInput:
+      type: object
+      required: [name, pricePerPerson]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        pricePerPerson:
+          type: number
+        isActive:
+          type: boolean
+
+    ActivityUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        pricePerPerson:
+          type: number
+        isActive:
+          type: boolean
+
+    ActivityBooking:
+      type: object
+      required: [id, bookingId, activityId, quantity, totalAmount, createdAt]
+      properties:
+        id:
+          type: integer
+        bookingId:
+          type: integer
+        activityId:
+          type: integer
+        quantity:
+          type: integer
+        totalAmount:
+          type: number
+        activity:
+          $ref: "#/components/schemas/Activity"
+        createdAt:
+          type: string
+
+    ActivityBookingInput:
+      type: object
+      required: [bookingId, activityId, quantity]
+      properties:
+        bookingId:
+          type: integer
+        activityId:
+          type: integer
+        quantity:
+          type: integer
+
+    # ── BILLS ───────────────────────────────────────────────────────────────
+
+    Bill:
+      type: object
+      required: [id, bookingId, roomCharges, foodCharges, activityCharges, taxAmount, totalAmount, paymentStatus, createdAt]
+      properties:
+        id:
+          type: integer
+        bookingId:
+          type: integer
+        roomCharges:
+          type: number
+        foodCharges:
+          type: number
+        activityCharges:
+          type: number
+        discountAmount:
+          type: number
+        extraCharges:
+          type: number
+        taxAmount:
+          type: number
+        totalAmount:
+          type: number
+        paymentStatus:
+          type: string
+          enum: [pending, partial, paid]
+        paymentMethod:
+          type: ["string", "null"]
+          enum: [cash, upi, card, bank_transfer, null]
+        notes:
+          type: ["string", "null"]
+        booking:
+          $ref: "#/components/schemas/Booking"
+        createdAt:
+          type: string
+
+    BillUpdate:
+      type: object
+      properties:
+        paymentStatus:
+          type: string
+          enum: [pending, partial, paid]
+        paymentMethod:
+          type: string
+          enum: [cash, upi, card, bank_transfer]
+        discountAmount:
+          type: number
+        extraCharges:
+          type: number
+        notes:
+          type: string
+
+    # ── DASHBOARD ───────────────────────────────────────────────────────────
+
+    DashboardSummary:
+      type: object
+      required: [totalBookings, activeBookings, availableRooms, totalRooms, todayCheckIns, todayCheckOuts, totalRevenue, occupancyRate]
+      properties:
+        totalBookings:
+          type: integer
+        activeBookings:
+          type: integer
+        availableRooms:
+          type: integer
+        totalRooms:
+          type: integer
+        todayCheckIns:
+          type: integer
+        todayCheckOuts:
+          type: integer
+        totalRevenue:
+          type: number
+        occupancyRate:
+          type: number
+        monthlyRevenue:
+          type: number
+        pendingOrders:
+          type: integer
+
+    OccupancyStats:
+      type: object
+      required: [byStatus, byType]
+      properties:
+        byStatus:
+          type: array
+          items:
+            type: object
+            required: [status, count]
+            properties:
+              status:
+                type: string
+              count:
+                type: integer
+        byType:
+          type: array
+          items:
+            type: object
+            required: [type, total, occupied]
+            properties:
+              type:
+                type: string
+              total:
+                type: integer
+              occupied:
+                type: integer
+
+    RevenueStats:
+      type: object
+      required: [daily, roomRevenue, foodRevenue, activityRevenue, totalRevenue]
+      properties:
+        daily:
+          type: array
+          items:
+            type: object
+            required: [date, revenue]
+            properties:
+              date:
+                type: string
+              revenue:
+                type: number
+        roomRevenue:
+          type: number
+        foodRevenue:
+          type: number
+        activityRevenue:
+          type: number
+        totalRevenue:
+          type: number
+
+    ActivityFeedItem:
+      type: object
+      required: [id, type, description, timestamp]
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [booking, checkin, checkout, order, payment]
+        description:
+          type: string
+        timestamp:
+          type: string
+        bookingId:
+          type: ["integer", "null"]

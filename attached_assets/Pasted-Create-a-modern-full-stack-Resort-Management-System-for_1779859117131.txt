@@ -1,0 +1,322 @@
+Create a modern full-stack Resort Management System for Saanvi Resorts, Thuppur, Shivamogga that works as:
+
+A mobile application using Expo Go (React Native)
+A responsive web dashboard
+Internal software only for resort staff and management
+
+Use a clean Green + White premium resort theme with smooth transitions, soft shadows, modern cards, glassmorphism where needed, hover effects, responsive layouts, and mobile-first UI.
+
+Tech Stack:
+
+Frontend: React + React Native + Expo
+Backend: Node.js + Express
+Database: PostgreSQL (preferred) or MongoDB
+ORM: Prisma
+Authentication: JWT + Role-based auth
+UI: TailwindCSS + NativeWind for mobile
+Calendar: FullCalendar or similar
+File upload support for:
+Resort logo
+Menu card PDF
+Generate clean modular production-ready code
+====================================================
+USER ROLES
+ADMIN
+Full access
+Create/edit/delete users
+Create rooms
+Assign room status
+Manage menu
+Add activity pricing
+Access billing/reports
+Calendar management
+Analytics dashboard
+MANAGEMENT
+Almost all access except critical admin settings
+Can manage bookings
+Add food orders
+Manage rooms
+Generate bills
+View reports
+EMPLOYEE
+View-only room bookings
+Add food orders to rooms
+Add remarks/notes
+Update housekeeping remarks
+View activity bookings
+Cannot access settings or delete data
+====================================================
+MAIN MODULES
+AUTHENTICATION SYSTEM
+Login screen
+Role-based dashboard routing
+Secure JWT authentication
+Session persistence
+Forgot password option
+====================================================
+2. ROOM MANAGEMENT
+
+Features:
+
+Add/Edit/Delete rooms
+Room types:
+Deluxe
+Cottage
+Family Suite
+Dormitory
+Custom
+Room details:
+Room number
+Capacity
+Price per night
+Current status:
+Available
+Occupied
+Cleaning
+Maintenance
+Room images upload
+Room notes/remarks
+
+Visual room status cards:
+
+Green = Available
+Red = Occupied
+Yellow = Cleaning
+Gray = Maintenance
+====================================================
+3. BOOKING MANAGEMENT
+
+Features:
+
+Walk-in bookings
+Advance bookings
+Guest details:
+Name
+Phone
+Address
+ID proof upload
+Number of guests
+Check-in/check-out dates
+Booking status
+Payment status
+Special requests
+Auto room availability checking
+
+Booking calendar view:
+
+Monthly calendar
+Room occupancy timeline
+Color-coded room availability
+Drag-and-drop booking updates
+====================================================
+4. FOOD & MENU MANAGEMENT
+
+Admin/Management can:
+
+Upload menu PDF
+Create categories:
+Breakfast
+Lunch
+Dinner
+Starters
+Beverages
+Snacks
+Add menu items:
+Item name
+Price
+Availability
+Veg/Non-veg
+
+Employees can:
+
+Take room-wise orders
+Add quantity
+Add remarks
+Send order to kitchen
+
+Example:
+Room 104
+
+Chicken Starter x2
+Veg Fried Rice x3
+Remarks: Less spicy
+
+Head Count Feature:
+
+Lunch count
+Dinner count
+Group meal count
+
+Kitchen dashboard:
+
+Pending orders
+Preparing
+Served
+====================================================
+5. SPORTS & ACTIVITIES MANAGEMENT
+
+Paid activities module:
+
+ATV Bike Ride — ₹300 per ride
+Zip Line — ₹100 per ride
+
+Features:
+
+Add activity bookings to rooms
+Quantity tracking
+Auto billing integration
+Activity history
+
+Future-ready activity management:
+
+Add more activities dynamically
+====================================================
+6. BILLING & CHECKOUT SYSTEM
+
+At checkout:
+Auto-generate final invoice including:
+
+Room charges
+Food orders
+Sports activities
+Taxes
+Discounts
+Extra charges
+
+Features:
+
+GST-ready invoice layout
+Print invoice
+Download PDF bill
+Payment status
+Payment method:
+Cash
+UPI
+Card
+Bank transfer
+====================================================
+7. STAFF MANAGEMENT
+
+Admin can create:
+
+Managers
+Reception staff
+Room boys
+Kitchen staff
+Maintenance workers
+
+Features:
+
+User roles
+Staff contact info
+Attendance-ready structure
+Activity logs
+Last login tracking
+====================================================
+8. DASHBOARD ANALYTICS
+
+Modern analytics dashboard with:
+
+Total bookings
+Occupancy percentage
+Revenue stats
+Food sales
+Activity sales
+Today's check-ins/check-outs
+Available rooms count
+
+Use:
+
+Charts
+Cards
+Graphs
+Animated counters
+====================================================
+9. MOBILE APP FEATURES
+
+Expo Go compatible app with:
+
+Responsive mobile UI
+Fast loading
+Offline-friendly architecture
+Push notification-ready structure
+
+Mobile staff usage:
+
+Take orders
+View bookings
+Update room remarks
+Check room availability
+Checkout support
+====================================================
+10. DESIGN REQUIREMENTS
+
+Theme:
+
+Premium Resort UI
+Green + White color palette
+Nature-inspired modern design
+Mobile-first responsive layout
+
+UI Requirements:
+
+Smooth animations
+Hover effects
+Modern sidebar
+Bottom navigation for mobile
+Clean typography
+Rounded cards
+Glassmorphism effects where suitable
+Loading skeletons
+Toast notifications
+Dark mode support
+====================================================
+11. DATABASE STRUCTURE
+
+Create proper database schema/models for:
+
+Users
+Roles
+Rooms
+Bookings
+Guests
+Food Categories
+Menu Items
+Food Orders
+Activities
+Activity Orders
+Bills
+Payments
+Remarks
+Staff Logs
+
+Include relationships and optimized queries.
+
+====================================================
+12. EXTRA REQUIREMENTS
+Fully responsive on:
+Mobile
+Tablet
+Desktop
+Clean scalable architecture
+Environment variable support
+API documentation
+Seed sample data
+Error handling
+Input validation
+Protected routes
+Production-ready folder structure
+====================================================
+IMPORTANT
+Build this as a professional production-ready application.
+Keep code modular and scalable.
+Use reusable components.
+Ensure smooth performance on low-end Android devices.
+Create attractive UI similar to premium hotel/resort management software.
+Add dummy sample resort data for testing.
+Prepare both mobile and web dashboard in the same ecosystem.
+Use clean bootstrap-style responsiveness with modern aesthetics.
+I will upload:
+Resort logo
+Menu PDF
+Later integrate those assets properly into the UI.

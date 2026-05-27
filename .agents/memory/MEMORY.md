@@ -1,0 +1,3 @@
+- [Saanvi Auth](saanvi-auth.md) — SHA256+salt hashing; token is base64(userId:email:role); localStorage web / AsyncStorage mobile
+- [Drizzle Numeric Strings](drizzle-numeric.md) — Drizzle returns numeric columns as strings; always parseFloat before returning from route handlers
+- [Activities Router Split](activities-router.md) — Two routers in one file: activitiesRouter (/activities) and activityBookingsRouter (/activity-bookings)
