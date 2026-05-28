@@ -128,7 +128,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col min-h-0 overflow-hidden relative z-10">
+      <div className="flex-1 flex flex-col min-h-0 overflow-hidden relative z-10 bg-background">
         {/* Top bar (mobile) */}
         <header className="lg:hidden flex items-center gap-4 px-4 py-3 bg-black/30 backdrop-blur-xl border-b border-white/10">
           <button onClick={() => setSidebarOpen(true)} className="text-white/70 hover:text-white transition">
