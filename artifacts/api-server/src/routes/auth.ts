@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { db, usersTable } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { eq, ilike, or } from "drizzle-orm";
 import { requireAuth, makeToken } from "../lib/auth";
 import crypto from "crypto";
 
@@ -18,10 +18,11 @@ router.post("/login", async (req, res) => {
     return;
   }
 
-  // Support username login: if no @ in input treat as username@saanviresorts.com
-  const lookupEmail = email.includes("@") ? email : `${email.toLowerCase()}@saanviresorts.com`;
-
-  const [user] = await db.select().from(usersTable).where(eq(usersTable.email, lookupEmail)).limit(1);
+  // Support login by username (name match) or full email
+  const isEmail = email.includes("@");
+  const [user] = await db.select().from(usersTable)
+    .where(isEmail ? eq(usersTable.email, email) : ilike(usersTable.name, email))
+    .limit(1);
 
   if (!user || user.passwordHash !== hashPassword(password)) {
     res.status(401).json({ error: "Invalid credentials" });

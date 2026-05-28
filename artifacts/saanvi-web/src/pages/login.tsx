@@ -54,7 +54,7 @@ export default function LoginPage() {
         <div className="grid grid-cols-3 gap-4">
           {[
             { label: "Rooms", value: "7" },
-            { label: "Staff", value: "6" },
+            { label: "Staff", value: "1" },
             { label: "Est.", value: "2024" },
           ].map(s => (
             <div key={s.label} className="bg-white/10 rounded-xl p-4 text-center">
