@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { useLogin } from "@workspace/api-client-react";
-import { BedDouble, Eye, EyeOff, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, ArrowRight } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 export default function LoginPage() {
@@ -24,104 +24,88 @@ export default function LoginPage() {
         setLocation("/");
       }
     } catch {
-      setError("Invalid username or password. Please try again.");
+      setError("Invalid credentials. Please try again.");
     }
   };
 
   return (
-    <div className="min-h-screen bg-background flex">
-      {/* Left panel - resort photo background */}
-      <div className="hidden lg:flex lg:w-1/2 relative flex-col justify-between p-12 overflow-hidden">
-        {/* Resort photo */}
-        <img
-          src="/resort-bg.jpg"
-          alt="Saanvi Resorts"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        {/* Dark green overlay ~25% so photo shows at ~75% */}
-        <div className="absolute inset-0 bg-primary/70" />
+    <div className="min-h-screen relative flex items-center justify-center overflow-hidden">
+      {/* Full-bleed resort photo */}
+      <img
+        src="/resort-bg.jpg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
 
-        {/* Content above overlay */}
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-            <BedDouble size={22} className="text-white" />
+      {/* Layered gradient overlay — dark at bottom, slightly lighter at top */}
+      <div className="absolute inset-0 bg-gradient-to-br from-black/60 via-black/40 to-primary/70" />
+
+      {/* Subtle grid texture overlay for futuristic feel */}
+      <div
+        className="absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
+          backgroundSize: "60px 60px",
+        }}
+      />
+
+      {/* Glowing accent top-right */}
+      <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-primary/30 blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-40 -left-40 w-[400px] h-[400px] rounded-full bg-primary/20 blur-[100px] pointer-events-none" />
+
+      {/* Content */}
+      <div className="relative z-10 w-full max-w-md px-6">
+        {/* Logo + brand */}
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 mb-5 shadow-2xl">
+            <img src="/resort-bg.jpg" alt="" className="w-full h-full object-cover rounded-2xl opacity-60" />
+            <span className="absolute text-2xl font-black text-white drop-shadow">S</span>
           </div>
-          <div>
-            <p className="text-white font-bold text-lg leading-tight">Saanvi Resorts</p>
-            <p className="text-white/70 text-xs">Thuppur, Shivamogga</p>
-          </div>
+          <h1 className="text-3xl font-bold text-white tracking-tight">Saanvi Resorts</h1>
+          <p className="text-white/50 text-sm mt-1 tracking-widest uppercase font-medium">Staff Portal · Thuppur</p>
         </div>
 
-        <div className="relative z-10">
-          <h1 className="text-4xl font-bold text-white leading-tight mb-4">
-            Welcome back to<br />Staff Portal
-          </h1>
-          <p className="text-white/80 text-lg">
-            Manage bookings, rooms, food orders and activities all in one place.
-          </p>
-        </div>
+        {/* Glassmorphism card */}
+        <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-[0_8px_60px_rgba(0,0,0,0.4)]">
+          <h2 className="text-xl font-semibold text-white mb-1">Welcome back</h2>
+          <p className="text-white/50 text-sm mb-7">Sign in to access your dashboard</p>
 
-        <div className="relative z-10 grid grid-cols-3 gap-4">
-          {[
-            { label: "Rooms", value: "7" },
-            { label: "Staff", value: "1" },
-            { label: "Est.", value: "2024" },
-          ].map(s => (
-            <div key={s.label} className="bg-white/15 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20">
-              <p className="text-2xl font-bold text-white">{s.value}</p>
-              <p className="text-white/70 text-sm mt-1">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Right panel - form */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-background">
-        <div className="w-full max-w-md">
-          {/* Mobile logo */}
-          <div className="flex lg:hidden items-center gap-3 mb-10">
-            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
-              <BedDouble size={20} className="text-white" />
-            </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <p className="font-bold text-lg">Saanvi Resorts</p>
-              <p className="text-muted-foreground text-xs">Staff Portal</p>
-            </div>
-          </div>
-
-          <h2 className="text-2xl font-bold text-foreground mb-1">Sign in</h2>
-          <p className="text-muted-foreground mb-8">Access your resort management dashboard</p>
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label className="block text-sm font-semibold text-foreground mb-2">Username</label>
+              <label className="block text-xs font-semibold text-white/60 uppercase tracking-widest mb-2">
+                Username
+              </label>
               <input
                 type="text"
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 placeholder="Enter your username"
-                className="w-full h-11 px-4 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition"
+                className="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 transition backdrop-blur-sm text-sm"
                 autoComplete="username"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-foreground mb-2">Password</label>
+              <label className="block text-xs font-semibold text-white/60 uppercase tracking-widest mb-2">
+                Password
+              </label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full h-11 px-4 pr-10 rounded-lg border border-input bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition"
+                  className="w-full h-12 px-4 pr-11 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 transition backdrop-blur-sm text-sm"
                   autoComplete="current-password"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/80 transition"
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -129,7 +113,7 @@ export default function LoginPage() {
             </div>
 
             {error && (
-              <div className="bg-destructive/10 text-destructive text-sm px-4 py-3 rounded-lg border border-destructive/20">
+              <div className="bg-red-500/20 text-red-200 text-sm px-4 py-3 rounded-xl border border-red-400/30 backdrop-blur-sm">
                 {error}
               </div>
             )}
@@ -137,13 +121,19 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loginMutation.isPending}
-              className="w-full h-11 bg-primary text-primary-foreground font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-primary/90 disabled:opacity-70 transition"
+              className="w-full h-12 mt-2 bg-primary hover:bg-primary/90 text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {loginMutation.isPending ? <Loader2 size={18} className="animate-spin" /> : null}
-              Sign In
+              {loginMutation.isPending
+                ? <Loader2 size={18} className="animate-spin" />
+                : <>Sign In <ArrowRight size={16} /></>
+              }
             </button>
           </form>
         </div>
+
+        <p className="text-center text-white/25 text-xs mt-8 tracking-wide">
+          Internal use only · Saanvi Resorts Management System
+        </p>
       </div>
     </div>
   );
