@@ -122,9 +122,14 @@ export default function RoomsPage() {
   };
 
   const handleDelete = async (id: number) => {
-    if (!confirm("Delete this room?")) return;
-    await deleteRoom.mutateAsync({ id });
-    invalidate();
+    if (!confirm("Delete this room? This cannot be undone.")) return;
+    try {
+      await deleteRoom.mutateAsync({ id });
+      invalidate();
+    } catch (err: any) {
+      const msg = err?.response?.data?.error ?? err?.message ?? "Failed to delete room.";
+      alert(msg);
+    }
   };
 
   const counts = STATUS_OPTIONS.reduce((acc, s) => ({ ...acc, [s]: rooms.filter(r => r.status === s).length }), {} as Record<string,number>);

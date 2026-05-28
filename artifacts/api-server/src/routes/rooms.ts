@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { db, roomsTable } from "@workspace/db";
+import { db, roomsTable, bookingsTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 import { requireAuth } from "../lib/auth";
 
@@ -68,6 +68,19 @@ router.patch("/:id", requireAuth, async (req, res) => {
 // DELETE /rooms/:id
 router.delete("/:id", requireAuth, async (req, res) => {
   const id = parseInt(req.params.id!, 10);
+
+  // Check for linked bookings first
+  const { bookingsTable } = await import("@workspace/db");
+  const linked = await db.select({ id: bookingsTable.id })
+    .from(bookingsTable)
+    .where(eq(bookingsTable.roomId, id))
+    .limit(1);
+
+  if (linked.length > 0) {
+    res.status(409).json({ error: "Cannot delete room — it has existing bookings. Remove the bookings first or mark the room as inactive." });
+    return;
+  }
+
   await db.delete(roomsTable).where(eq(roomsTable.id, id));
   res.status(204).send();
 });
