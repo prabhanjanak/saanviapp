@@ -68,8 +68,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       >
         {/* Brand */}
         <div className="flex items-center gap-3 px-5 py-5 border-b border-white/10">
-          <div className="w-9 h-9 rounded-xl bg-primary/80 flex items-center justify-center shadow-lg shadow-primary/30">
-            <BedDouble size={18} className="text-white" />
+          <div className="w-9 h-9 rounded-full overflow-hidden ring-1 ring-white/20 flex-shrink-0">
+            <img src="/logo.png" alt="Saanvi Resorts" className="w-full h-full object-cover" />
           </div>
           <div>
             <p className="font-bold text-sm text-white leading-tight tracking-tight">Saanvi Resorts</p>

@@ -59,9 +59,8 @@ export default function LoginPage() {
       <div className="relative z-10 w-full max-w-md px-6">
         {/* Logo + brand */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 mb-5 shadow-2xl">
-            <img src="/resort-bg.jpg" alt="" className="w-full h-full object-cover rounded-2xl opacity-60" />
-            <span className="absolute text-2xl font-black text-white drop-shadow">S</span>
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-5 shadow-2xl ring-2 ring-white/20">
+            <img src="/logo.png" alt="Saanvi Resorts" className="w-full h-full object-cover rounded-full" />
           </div>
           <h1 className="text-3xl font-bold text-white tracking-tight">Saanvi Resorts</h1>
           <p className="text-white/50 text-sm mt-1 tracking-widest uppercase font-medium">Staff Portal · Thuppur</p>
