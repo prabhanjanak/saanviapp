@@ -34,7 +34,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
     "bg-primary";
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
+    <div className="flex h-screen overflow-hidden relative">
+      {/* Resort photo background (covers entire app behind sidebar + main) */}
+      <img
+        src="/resort-bg.jpg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover z-0"
+      />
+      {/* White overlay at 20-25% so image shows at ~75-80% */}
+      <div className="absolute inset-0 bg-white/20 z-0" />
+
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -111,10 +121,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* Main */}
-      <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+      {/* Main content */}
+      <div className="flex-1 flex flex-col min-h-0 overflow-hidden relative z-10">
         {/* Top bar (mobile) */}
-        <header className="lg:hidden flex items-center gap-4 px-4 py-3 bg-card border-b border-border">
+        <header className="lg:hidden flex items-center gap-4 px-4 py-3 bg-card/90 backdrop-blur-sm border-b border-border">
           <button onClick={() => setSidebarOpen(true)} className="text-foreground">
             <Menu size={22} />
           </button>

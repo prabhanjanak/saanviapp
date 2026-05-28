@@ -30,43 +30,53 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-background flex">
-      {/* Left panel - branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-primary flex-col justify-between p-12">
-        <div className="flex items-center gap-3">
+      {/* Left panel - resort photo background */}
+      <div className="hidden lg:flex lg:w-1/2 relative flex-col justify-between p-12 overflow-hidden">
+        {/* Resort photo */}
+        <img
+          src="/resort-bg.jpg"
+          alt="Saanvi Resorts"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        {/* Dark green overlay ~25% so photo shows at ~75% */}
+        <div className="absolute inset-0 bg-primary/70" />
+
+        {/* Content above overlay */}
+        <div className="relative z-10 flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
             <BedDouble size={22} className="text-white" />
           </div>
           <div>
             <p className="text-white font-bold text-lg leading-tight">Saanvi Resorts</p>
-            <p className="text-white/60 text-xs">Thuppur, Shivamogga</p>
+            <p className="text-white/70 text-xs">Thuppur, Shivamogga</p>
           </div>
         </div>
 
-        <div>
+        <div className="relative z-10">
           <h1 className="text-4xl font-bold text-white leading-tight mb-4">
             Welcome back to<br />Staff Portal
           </h1>
-          <p className="text-white/70 text-lg">
+          <p className="text-white/80 text-lg">
             Manage bookings, rooms, food orders and activities all in one place.
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="relative z-10 grid grid-cols-3 gap-4">
           {[
             { label: "Rooms", value: "7" },
             { label: "Staff", value: "1" },
             { label: "Est.", value: "2024" },
           ].map(s => (
-            <div key={s.label} className="bg-white/10 rounded-xl p-4 text-center">
+            <div key={s.label} className="bg-white/15 backdrop-blur-sm rounded-xl p-4 text-center border border-white/20">
               <p className="text-2xl font-bold text-white">{s.value}</p>
-              <p className="text-white/60 text-sm mt-1">{s.label}</p>
+              <p className="text-white/70 text-sm mt-1">{s.label}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Right panel - form */}
-      <div className="flex-1 flex items-center justify-center p-8">
+      <div className="flex-1 flex items-center justify-center p-8 bg-background">
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="flex lg:hidden items-center gap-3 mb-10">
