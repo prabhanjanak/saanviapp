@@ -73,8 +73,8 @@ export default function DashboardPage() {
   return (
     <div className="p-6 max-w-screen-xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
-        <p className="text-muted-foreground">Saanvi Resorts — Today's Overview</p>
+        <h1 className="text-2xl font-bold text-white drop-shadow">Dashboard</h1>
+        <p className="text-white/70">Saanvi Resorts — Today's Overview</p>
       </div>
 
       {/* Today banner */}
